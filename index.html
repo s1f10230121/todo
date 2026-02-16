@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>ToDo App</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body>
   <div class="container">
@@ -13,10 +13,18 @@
       <input type="text" id="taskInput" placeholder="タスクを入力">
       <button id="addBtn">追加</button>
     </div>
+    <br>
+    <div class="sort-dropdown">
+      <button class="sort-main">並び替え</button>
 
+      <div class="sort-menu"> 
+        <button id="sortIncomplete">未完了</button>
+        <button id="sortComplete">完了</button>
+      </div>
+    </div>
     <ul id="taskList"></ul>
   </div>
 
-  <script src="script.js"></script>
+  <script src="src/js/script.js"></script>
 </body>
 </html>

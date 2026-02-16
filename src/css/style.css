@@ -17,7 +17,8 @@ h1 {
 
 .input-area {
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 10px;
 }
 
 input {
@@ -45,5 +46,41 @@ li {
 
 .completed {
   text-decoration: line-through;
-  color: gray;
+  color: #888;
+  opacity: 0.7;
+}
+
+.sort-dropdown {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+}
+
+.sort-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: none;
+  flex-direction: column;
+  min-width: 120px;
+}
+
+.sort-menu button {
+  border: none;
+  background: white;
+  padding: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sort-menu button:hover {
+  background: #f0f0f0;
+}
+
+.sort-dropdown:hover .sort-menu {
+  display: flex;
 }

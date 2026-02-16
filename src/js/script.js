@@ -1,6 +1,8 @@
 const input = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 const list = document.getElementById("taskList");
+const sortIncompleteBtn = document.getElementById("sortIncomplete");
+const sortCompleteBtn = document.getElementById("sortComplete");
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
@@ -21,14 +23,12 @@ function renderTasks() {
       span.classList.add("completed");
     }
 
-    // 完了切替
     span.onclick = () => {
       tasks[index].completed = !tasks[index].completed;
       saveTasks();
       renderTasks();
     };
 
-    // 削除ボタン
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "削除";
     deleteBtn.onclick = () => {
@@ -43,7 +43,7 @@ function renderTasks() {
   });
 }
 
-// 追加
+
 addBtn.onclick = () => {
   const text = input.value.trim();
   if (text === "") return;
@@ -58,12 +58,22 @@ addBtn.onclick = () => {
   renderTasks();
 };
 
-// Enterでも追加
 input.addEventListener("keypress", (e) => {
   if (e.key === "Enter") {
     addBtn.click();
   }
 });
 
-// 初期表示
 renderTasks();
+
+sortIncompleteBtn.onclick = () => {
+  tasks.sort((a, b) => a.completed - b.completed);
+  saveTasks();
+  renderTasks();
+};
+
+sortCompleteBtn.onclick = () => {
+  tasks.sort((a, b) => b.completed - a.completed);
+  saveTasks();
+  renderTasks();
+};
